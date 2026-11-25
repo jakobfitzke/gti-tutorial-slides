@@ -1,4 +1,4 @@
-title = "05 Aussagenkalkül und Induktion" # the file name of the output pdf
-description = "05 Aussagenkalkül und Induktion" # 
-content = [""] # "regex", "beweisbarkeit", "induktion",]
-xkcd = 722
+title = "05 Paritätscodes und O-Kalkül" # the file name of the output pdf
+description = "Paritätscodes und O-Kalkül" # 
+content = ["paritätscodes", "onotation"] # "regex", "beweisbarkeit", "induktion",]
+xkcd = 399

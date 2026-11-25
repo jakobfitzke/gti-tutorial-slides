@@ -4185,12 +4185,15 @@ h
 <layer name="delta"/>
 <layer name="epsilon"/>
 <layer name="zeta"/>
+<layer name="eta"/>
+<layer name="eta_hide0"/>
 <view layers="alpha" active="alpha"/>
 <view layers="alpha beta" active="beta"/>
 <view layers="alpha beta gamma gamma_hide0" active="gamma"/>
-<view layers="alpha beta gamma delta" active="delta"/>
-<view layers="alpha beta gamma delta epsilon" active="epsilon"/>
-<view layers="alpha beta gamma delta epsilon zeta" active="zeta"/>
+<view layers="alpha beta gamma gamma_hide0 eta eta_hide0" active="eta"/>
+<view layers="alpha beta gamma delta eta" active="delta"/>
+<view layers="alpha beta gamma delta epsilon eta" active="epsilon"/>
+<view layers="alpha beta gamma delta epsilon zeta eta" active="zeta"/>
 <group layer="zeta">
 <path stroke="black" fill="KITgreen15">
 328 184 m
@@ -4277,8 +4280,8 @@ Eine Funktion ist \textbf{injektiv}, wenn keine zwei verschiedenen Werte auf den
 <text layer="beta" transformations="translations" pos="16 272" stroke="black" type="minipage" width="496" height="16.5901" depth="5.5278" valign="top">$\forall w_1, w_2\in L_1, w_1\neq w_2: f(w_1)\neq f(w_2)$</text>
 <text matrix="1 0 0 1 0 -32" transformations="translations" pos="16 272" stroke="black" type="minipage" width="496" height="16.5901" depth="5.5278" valign="top">$\forall w_1, w_2\in L_1: f(w_1)=f(w_2)\Rightarrow w_1=w_2$</text>
 <text layer="gamma" transformations="translations" pos="32 192" stroke="black" type="minipage" width="160" height="28.1829" depth="17.1384" valign="top">Ist die Funktion rechts injektiv?</text>
-<text transformations="translations" pos="224 176" stroke="black" type="minipage" width="80" height="12.9115" depth="1.8204" valign="top">Nein.</text>
-<path layer="gamma_hide0" matrix="1 0 0 1 216 -29.3333" stroke="orange1" pen="heavier">
+<text layer="eta" transformations="translations" pos="224 176" stroke="black" type="minipage" width="80" height="12.9115" depth="1.8204" valign="top">Nein.</text>
+<path layer="eta_hide0" matrix="1 0 0 1 216 -29.3333" stroke="orange1" pen="heavier">
 576 176 m
 592 192 l
 </path>
