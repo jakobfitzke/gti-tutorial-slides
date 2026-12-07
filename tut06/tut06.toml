@@ -1,4 +1,4 @@
-title = "06 Induktion und Wiederholung"                  # the file name of the output pdf
-description = "Induktion und Wiederholung"            # 
-content = [] # "besondereinduktion", "praedikatenlogik"]
-xkcd = 1516
+title = "06 Algorithmen"                  # the file name of the output pdf
+description = "Algorithmen"            # 
+content = ["onotation", "binärsuche", "obeweise", "sortieren"]
+xkcd = 399

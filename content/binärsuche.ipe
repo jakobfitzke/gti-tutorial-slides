@@ -3942,17 +3942,6 @@ Eigenschaften für $A$</text>
 h
 </path>
 </group>
-<group>
-<path stroke="gray1" fill="blue3">
-806.793 58.0938 m
-8 0 0 8 798.793 58.0938 798.793 66.0938 a
-73.2069 66.0938 l
-73.2069 37.0393 l
-8 0 0 8 81.2069 37.0393 81.2069 29.0393 a
-806.793 29.0393 l
-h
-</path>
-</group>
 <path layer="eta" fill="yellow2">
 496 290 m
 496 258 l
@@ -4033,9 +4022,6 @@ h
 </path>
 <text matrix="1 0 0 1 0 -214.106" transformations="translations" pos="0 384" stroke="black" type="minipage" width="880" height="15.2758" depth="4.218" valign="top" style="item">Abbruch: zu durchsuchende Folge ist nur noch konstant groß (hier: $2$)</text>
 <text layer="kappa" matrix="1 0 0 1 168 0" transformations="translations" pos="272 96" stroke="black" type="label" width="428.169" height="14.8429" depth="4.5288" halign="center" valign="baseline">\textbf{Laufzeit: Wie viele Vergleiche brauchen wir?}</text>
-<text matrix="1 0 0 1 168 -54.0545" transformations="translations" pos="272 96" stroke="black" type="label" width="659.999" height="15.358" depth="4.5288" halign="center" valign="baseline">\textbf{Implementierung: Sollten wir $A$ als Liste oder Array
-  repräsentieren?}
-</text>
 <use name="klicker-qrcode"/>
 <text layer="lambda" matrix="1 0 0 1 0 -248.293" transformations="translations" pos="0 384" stroke="black" type="minipage" width="880" height="15.2203" depth="4.1514" valign="top">\textbf{Anzahl Vergleiche}</text>
 <text matrix="1 0 0 1 0 -274.348" transformations="translations" pos="0 384" stroke="black" type="minipage" width="880" height="16.5901" depth="5.5278" valign="top" style="item">pro Vergleich halbiert sich die Größe von $A$ $\rightarrow$ nur
@@ -4046,5 +4032,811 @@ $\Theta(\log n)$ Halbierungen
 betrachteten Bereich</text>
 <text matrix="1 0 0 1 0 -364.708" transformations="translations" pos="0 384" stroke="black" type="minipage" width="880" height="15.2758" depth="4.218" valign="top" style="item">wahlfreier Zugriff $\rightarrow$ Array
 </text>
+</page>
+<page>
+<layer name="alpha"/>
+<layer name="alpha_hide0"/>
+<layer name="beta"/>
+<layer name="beta_hide0"/>
+<layer name="gamma"/>
+<layer name="delta"/>
+<layer name="epsilon"/>
+<view layers="alpha alpha_hide0" active="alpha"/>
+<view layers="alpha delta" active="delta"/>
+<view layers="alpha beta beta_hide0 delta" active="beta"/>
+<view layers="alpha beta gamma delta" active="gamma"/>
+<view layers="alpha beta gamma delta epsilon" active="epsilon"/>
+<group layer="epsilon">
+<path stroke="gray1" fill="gray3">
+424 16 m
+8 0 0 8 416 16 416 24 a
+248 24 l
+248 0.61762 l
+8 0 0 8 256 0.61762 256 -7.38238 a
+424 -7.38238 l
+h
+</path>
+</group>
+<path layer="alpha" matrix="1 0 0 1 16 92" fill="yellow3">
+16 72 m
+16 16 l
+448 16 l
+448 72 l
+h
+</path>
+<path matrix="1 0 0 1 16 92" fill="green3">
+16 128 m
+16 72 l
+448 72 l
+448 128 l
+h
+</path>
+<path matrix="1 0 0 1 24 280" fill="yellow3">
+664 48 m
+664 28 l
+856 28 l
+856 48 l
+h
+</path>
+<text matrix="1 0 0 1 -304 16" transformations="translations" pos="320 352" stroke="black" type="minipage" width="448" height="16.5901" depth="5.5278" valign="top">$\function{binSearchRec}(A, x, \mathrm{beg} = 0, \mathrm{end} = n)$
+</text>
+<text matrix="1 0 0 1 -280 -14.1179" transformations="translations" pos="320 352" stroke="black" type="minipage" width="424" height="16.5901" depth="5.5278" valign="top">\comment{find $i \in [\mathrm{beg}, \mathrm{end}]$ with this property}
+</text>
+<text layer="delta" matrix="1 0 0 1 -280 -44.2357" transformations="translations" pos="320 352" stroke="black" type="minipage" width="424" height="15.3757" depth="4.2846" valign="top">\keyword{if} $\mathrm{beg} = \mathrm{end}$ \keyword{then}
+\keyword{return} $\mathrm{beg}$
+</text>
+<text layer="alpha" matrix="1 0 0 1 -280 -102.611" transformations="translations" pos="320 352" stroke="black" type="minipage" width="424" height="16.5901" depth="5.5278" valign="top">$\mathrm{mid} \coloneqq \lfloor (\mathrm{beg} + \mathrm{end})/2 \rfloor$</text>
+<text matrix="1 0 0 1 -280 -132.729" transformations="translations" pos="320 352" stroke="black" type="minipage" width="424" height="16.5901" depth="5.5278" valign="top">\keyword{if} $x \le A[\mathrm{mid}]$ \keyword{then}</text>
+<text matrix="1 0 0 1 -256 -162.847" transformations="translations" pos="320 352" stroke="black" type="minipage" width="400" height="16.5901" depth="5.5278" valign="top">\keyword{return} $\function{binSearchRec}(A, x, \mathrm{beg}, \mathrm{mid})$</text>
+<text matrix="1 0 0 1 -280 -192.965" transformations="translations" pos="320 352" stroke="black" type="minipage" width="424" height="12.8627" depth="1.7982" valign="top">\keyword{else} </text>
+<text matrix="1 0 0 1 -256 -216.9" transformations="translations" pos="320 352" stroke="black" type="minipage" width="400" height="16.5901" depth="5.5278" valign="top">\keyword{return} $\function{binSearchRec}(A, x, \mathrm{mid} + 1, \mathrm{end})$</text>
+<text matrix="1 0 0 1 -280 -73.4234" transformations="translations" pos="320 352" stroke="black" type="minipage" width="424" height="15.2758" depth="4.218" valign="top">\comment{general case: half the range}
+</text>
+<path matrix="1 0 0 1 16 94.094" fill="gray3">
+28 96 m
+28 72 l
+32 72 l
+32 96 l
+h
+</path>
+<path matrix="1 0 0 1 16 40" fill="gray3">
+28 96 m
+28 72 l
+32 72 l
+32 96 l
+h
+</path>
+<path matrix="1 0 0 1 24 280" fill="green3">
+472 48 m
+472 28 l
+664 28 l
+664 48 l
+h
+</path>
+<path matrix="1 0 0 1 24 280" fill="gray3">
+472 80 m
+472 64 l
+856 64 l
+856 80 l
+h
+</path>
+<path matrix="1 0 0 1 24 280" stroke="black">
+448 64 m
+448 48 l
+880 48 l
+880 64 l
+h
+</path>
+<path matrix="1 0 0 1 -24 256" stroke="black">
+552 88 m
+552 72 l
+</path>
+<path matrix="1 0 0 1 24 256" stroke="black">
+824 88 m
+824 72 l
+</path>
+<text matrix="1 0 0 1 56 232" transformations="translations" pos="616 104" stroke="black" type="label" width="23.2189" height="9.79695" depth="0" halign="center" valign="center" size="footnote" style="math">\mathrm{mid}</text>
+<path matrix="1 0 0 1 0 256" stroke="black">
+656 88 m
+656 72 l
+</path>
+<path matrix="1 0 0 1 -8 256" stroke="black">
+696 88 m
+696 72 l
+</path>
+<text matrix="1 0 0 1 -104 232" transformations="translations" pos="616 104" stroke="black" type="label" width="22.5197" height="9.79695" depth="2.7435" halign="center" valign="center" size="footnote" style="math">\mathrm{beg}</text>
+<text matrix="1 0 0 1 248 232" transformations="translations" pos="616 104" stroke="black" type="label" width="22.1409" height="9.79695" depth="0" halign="center" valign="center" size="footnote" style="math">\mathrm{end}</text>
+<text matrix="1 0 0 1 56 248" transformations="translations" pos="616 104" stroke="black" type="label" width="168.601" height="9.55269" depth="0.1416" halign="center" valign="center" size="footnote">Bereich des aktuellen Aufrufs</text>
+<text matrix="1 0 0 1 -24 214" transformations="translations" pos="616 104" stroke="black" type="label" width="173.265" height="10.5846" depth="3.5223" halign="center" valign="center" size="footnote">neuer Bereich für $x \le A[\mathrm{mid}]$</text>
+<text matrix="1 0 0 1 168 214" transformations="translations" pos="616 104" stroke="black" type="label" width="173.265" height="10.5846" depth="3.5223" halign="center" valign="center" size="footnote">neuer Bereich für $x &gt; A[\mathrm{mid}]$</text>
+<path matrix="1 0 0 1 -56 256" stroke="black">
+552 88 m
+552 72 l
+</path>
+<path matrix="1 0 0 1 24 144" stroke="black">
+856 200 m
+856 184 l
+</path>
+<path matrix="1 0 0 1 -416 -16" fill="gray3">
+440 360 m
+440 128 l
+444 128 l
+444 360 l
+h
+</path>
+<path matrix="1 0 0 1 -416 -16" fill="gray3">
+440 360 m
+440 332 l
+444 332 l
+444 360 l
+h
+</path>
+<path layer="beta_hide0" matrix="1 0 0 1 488 -76.0982" fill="yellow3">
+128 152 m
+128 128 l
+200 128 l
+200 152 l
+h
+</path>
+<path matrix="1 0 0 1 488 -76.0982" fill="green3">
+32 152 m
+32 128 l
+128 128 l
+128 152 l
+h
+</path>
+<text layer="beta" matrix="1 0 0 1 480 -111.098" transformations="translations" pos="0 384" stroke="black" type="minipage" width="424" height="13.078" depth="2.0202" valign="top">\textbf{Beweis der Laufzeit}</text>
+<text matrix="1 0 0 1 480 -135.508" transformations="translations" pos="0 384" stroke="black" type="minipage" width="424" height="15.0516" depth="3.9738" valign="top" style="item">$\text{end} - \text{beg}$ wird mindestens halbiert:</text>
+<path layer="beta_hide0" matrix="1 0 0 1 -24 -244.098" stroke="black">
+544 320 m
+544 296 l
+568 296 l
+568 320 l
+h
+</path>
+<path matrix="1 0 0 1 0 -244.098" stroke="black">
+544 320 m
+544 296 l
+568 296 l
+568 320 l
+h
+</path>
+<path matrix="1 0 0 1 24 -244.098" stroke="black">
+544 320 m
+544 296 l
+568 296 l
+568 320 l
+h
+</path>
+<path matrix="1 0 0 1 48 -244.098" stroke="black">
+544 320 m
+544 296 l
+568 296 l
+568 320 l
+h
+</path>
+<path matrix="1 0 0 1 72 -244.098" stroke="black">
+544 320 m
+544 296 l
+568 296 l
+568 320 l
+h
+</path>
+<path matrix="1 0 0 1 96 -244.098" stroke="black">
+544 320 m
+544 296 l
+568 296 l
+568 320 l
+h
+</path>
+<path matrix="1 0 0 1 120 -244.098" stroke="black">
+544 320 m
+544 296 l
+568 296 l
+568 320 l
+h
+</path>
+<text matrix="1 0 0 1 -52 -224.098" transformations="translations" pos="584 304" stroke="gray1" type="label" width="9.216" height="11.734" depth="0" halign="center" valign="bottom" size="small" style="math">5</text>
+<text matrix="1 0 0 1 -28 -224.098" transformations="translations" pos="584 304" stroke="gray1" type="label" width="9.216" height="11.734" depth="0" halign="center" valign="bottom" size="small" style="math">6</text>
+<text matrix="1 0 0 1 -4 -224.098" transformations="translations" pos="584 304" stroke="gray1" type="label" width="9.216" height="11.734" depth="0" halign="center" valign="bottom" size="small" style="math">7</text>
+<text matrix="1 0 0 1 20 -224.098" transformations="translations" pos="584 304" stroke="gray1" type="label" width="9.216" height="11.734" depth="0" halign="center" valign="bottom" size="small" style="math">8</text>
+<text matrix="1 0 0 1 44 -224.098" transformations="translations" pos="584 304" stroke="gray1" type="label" width="9.216" height="11.734" depth="0" halign="center" valign="bottom" size="small" style="math">9</text>
+<text matrix="1 0 0 1 68 -224.098" transformations="translations" pos="584 304" stroke="gray1" type="label" width="18.43" height="11.734" depth="0" halign="center" valign="bottom" size="small" style="math">10</text>
+<text matrix="1 0 0 1 92 -224.098" transformations="translations" pos="584 304" stroke="gray1" type="label" width="18.43" height="11.734" depth="0" halign="center" valign="bottom" size="small" style="math">11</text>
+<text matrix="1 0 0 1 232 -224.928" transformations="translations" pos="584 304" stroke="gray1" type="label" width="83.962" height="11.734" depth="1.66" halign="right" valign="bottom" size="small" style="math">11 - 5 = 6</text>
+<text matrix="1 0 0 1 232 -246.322" transformations="translations" pos="584 304" stroke="gray1" type="label" width="74.746" height="11.734" depth="1.66" halign="right" valign="bottom" size="small" style="math">8 - 5 = 3</text>
+<text matrix="1 0 0 1 232 -267.716" transformations="translations" pos="584 304" stroke="gray1" type="label" width="83.962" height="11.734" depth="1.66" halign="right" valign="bottom" size="small" style="math">11 - 9 = 2</text>
+<path matrix="1 0 0 1 488 112.902" fill="yellow3">
+128 64 m
+128 40 l
+224 40 l
+224 64 l
+h
+</path>
+<path matrix="1 0 0 1 488 24.9018" fill="green3">
+32 152 m
+32 128 l
+128 128 l
+128 152 l
+h
+</path>
+<path matrix="1 0 0 1 -24 -143.098" stroke="black">
+544 320 m
+544 296 l
+568 296 l
+568 320 l
+h
+</path>
+<path matrix="1 0 0 1 0 -143.098" stroke="black">
+544 320 m
+544 296 l
+568 296 l
+568 320 l
+h
+</path>
+<path matrix="1 0 0 1 24 -143.098" stroke="black">
+544 320 m
+544 296 l
+568 296 l
+568 320 l
+h
+</path>
+<path matrix="1 0 0 1 48 -143.098" stroke="black">
+544 320 m
+544 296 l
+568 296 l
+568 320 l
+h
+</path>
+<path matrix="1 0 0 1 72 -143.098" stroke="black">
+544 320 m
+544 296 l
+568 296 l
+568 320 l
+h
+</path>
+<path matrix="1 0 0 1 96 -143.098" stroke="black">
+544 320 m
+544 296 l
+568 296 l
+568 320 l
+h
+</path>
+<path matrix="1 0 0 1 120 -143.098" stroke="black">
+544 320 m
+544 296 l
+568 296 l
+568 320 l
+h
+</path>
+<text matrix="1 0 0 1 -52 -123.098" transformations="translations" pos="584 304" stroke="gray1" type="label" width="9.216" height="11.734" depth="0" halign="center" valign="bottom" size="small" style="math">5</text>
+<text matrix="1 0 0 1 -28 -123.098" transformations="translations" pos="584 304" stroke="gray1" type="label" width="9.216" height="11.734" depth="0" halign="center" valign="bottom" size="small" style="math">6</text>
+<text matrix="1 0 0 1 -4 -123.098" transformations="translations" pos="584 304" stroke="gray1" type="label" width="9.216" height="11.734" depth="0" halign="center" valign="bottom" size="small" style="math">7</text>
+<text matrix="1 0 0 1 20 -123.098" transformations="translations" pos="584 304" stroke="gray1" type="label" width="9.216" height="11.734" depth="0" halign="center" valign="bottom" size="small" style="math">8</text>
+<text matrix="1 0 0 1 44 -123.098" transformations="translations" pos="584 304" stroke="gray1" type="label" width="9.216" height="11.734" depth="0" halign="center" valign="bottom" size="small" style="math">9</text>
+<text matrix="1 0 0 1 68 -123.098" transformations="translations" pos="584 304" stroke="gray1" type="label" width="18.43" height="11.734" depth="0" halign="center" valign="bottom" size="small" style="math">10</text>
+<text matrix="1 0 0 1 92 -123.098" transformations="translations" pos="584 304" stroke="gray1" type="label" width="18.43" height="11.734" depth="0" halign="center" valign="bottom" size="small" style="math">11</text>
+<text matrix="1 0 0 1 232 -123.928" transformations="translations" pos="584 304" stroke="gray1" type="label" width="83.962" height="11.734" depth="1.66" halign="right" valign="bottom" size="small" style="math">12 - 5 = 7</text>
+<text matrix="1 0 0 1 232 -145.322" transformations="translations" pos="584 304" stroke="gray1" type="label" width="74.746" height="11.734" depth="1.66" halign="right" valign="bottom" size="small" style="math">8 - 5 = 3</text>
+<text matrix="1 0 0 1 232 -166.716" transformations="translations" pos="584 304" stroke="gray1" type="label" width="83.962" height="11.734" depth="1.66" halign="right" valign="bottom" size="small" style="math">12 - 9 = 3</text>
+<text matrix="1 0 0 1 -12 -40.0982" transformations="translations" pos="616 104" stroke="black" type="label" width="23.2189" height="9.79695" depth="0" halign="center" valign="center" size="footnote" style="math">\mathrm{mid}</text>
+<text matrix="1 0 0 1 -84 -40.0982" transformations="translations" pos="616 104" stroke="black" type="label" width="22.5197" height="9.79695" depth="2.7435" halign="center" valign="center" size="footnote" style="math">\mathrm{beg}</text>
+<text matrix="1 0 0 1 60 -40.0982" transformations="translations" pos="616 104" stroke="black" type="label" width="22.1409" height="9.79695" depth="0" halign="center" valign="center" size="footnote" style="math">\mathrm{end}</text>
+<path matrix="1 0 0 1 144 -143.098" stroke="black">
+544 320 m
+544 296 l
+568 296 l
+568 320 l
+h
+</path>
+<text matrix="1 0 0 1 116 -123.098" transformations="translations" pos="584 304" stroke="gray1" type="label" width="18.43" height="11.734" depth="0" halign="center" valign="bottom" size="small" style="math">12</text>
+<text matrix="1 0 0 1 -12 60.9018" transformations="translations" pos="616 104" stroke="black" type="label" width="23.2189" height="9.79695" depth="0" halign="center" valign="center" size="footnote" style="math">\mathrm{mid}</text>
+<text matrix="1 0 0 1 -84 60.9018" transformations="translations" pos="616 104" stroke="black" type="label" width="22.5197" height="9.79695" depth="2.7435" halign="center" valign="center" size="footnote" style="math">\mathrm{beg}</text>
+<text matrix="1 0 0 1 84 60.9018" transformations="translations" pos="616 104" stroke="black" type="label" width="22.1409" height="9.79695" depth="0" halign="center" valign="center" size="footnote" style="math">\mathrm{end}</text>
+<text matrix="1 0 0 1 480 -164.188" transformations="translations" pos="0 384" stroke="black" type="minipage" width="424" height="15.2758" depth="4.218" valign="top" style="subitem">Beispiel für ungerade Differenz</text>
+<text matrix="1 0 0 1 480 -265.508" transformations="translations" pos="0 384" stroke="black" type="minipage" width="424" height="15.2758" depth="4.218" valign="top" style="subitem">Beispiel für gerade Differenz</text>
+<path layer="gamma" matrix="1 0 0 1 480 36.9876" fill="yellow3">
+0 104 m
+0 0 l
+432 0 l
+432 104 l
+h
+</path>
+<path matrix="1 0 0 1 480 35.8118" fill="green3">
+0 184 m
+0 112 l
+432 112 l
+432 184 l
+h
+</path>
+<text matrix="1 0 0 1 480 -170.612" transformations="translations" pos="0 384" stroke="black" type="minipage" width="424" height="34.5809" depth="23.5764" valign="top" style="subitem">$\text{mid} - \text{beg} = \left\lfloor \frac{\text{beg} +
+    \text{end}}{2} \right\rfloor - \text{beg}$\\
+\hphantom{$\text{mid} -
+  \text{beg}$ }$\le \;\; \frac{\text{beg} + \text{end}}{2} -
+\text{beg} = \frac{\text{end} - \text{beg}}{2}$
+</text>
+<text matrix="1 0 0 1 480 -249.765" transformations="translations" pos="0 384" stroke="black" type="minipage" width="432" height="49.6681" depth="38.6724" valign="top" style="subitem">$\text{end} - (\text{mid} + 1) = \text{end} - \left( \left\lfloor \frac{\text{beg} +
+    \text{end}}{2} \right\rfloor + 1\right)$\\
+\hphantom{$\text{end} - (\text{mid} + 1)$ } \hspace{-1.5ex}$\le \text{end} - \frac{\text{beg} + \text{end}}{2}$\\
+\hphantom{$\text{end} - (\text{mid} + 1)$ } \hspace{-1.5ex}$= \frac{\text{end} - \text{beg}}{2}$
+</text>
+<text layer="alpha_hide0" matrix="1 0 0 1 -280 -44.2354" transformations="translations" pos="320 352" stroke="black" type="minipage" width="424" height="15.1648" depth="4.0848" valign="top">\comment{TODO: special treatment for base case}
+</text>
+<text layer="gamma" transformations="translations" pos="16 96" stroke="black" type="minipage" width="432" height="17.1784" depth="6.1272" valign="top">$\Rightarrow$ für Länge $2^l$ braucht man $l$ Schritte</text>
+<text layer="epsilon" matrix="1 0 0 1 0 -32" transformations="translations" pos="16 96" stroke="black" type="minipage" width="432" height="16.5901" depth="5.5278" valign="top">$\Rightarrow$ für Länge $n$ braucht man $\ceil{log(n)}$ Schritte</text>
+<text matrix="1 0 0 1 -304 -320" transformations="translations" pos="320 352" stroke="black" type="minipage" width="424" height="16.5901" depth="5.5278" valign="top">$\Rightarrow$ \emph{Laufzeit} $\Theta(\log n)$
+</text>
+<text transformations="translations" pos="256 16" stroke="black" type="minipage" width="160" height="13.229" depth="2.1534" valign="top">Geht das besser?</text>
+</page>
+<page title="Schneller geht es nicht">
+<layer name="alpha"/>
+<layer name="beta"/>
+<layer name="gamma"/>
+<layer name="delta"/>
+<layer name="epsilon"/>
+<layer name="zeta"/>
+<view layers="alpha" active="alpha"/>
+<view layers="alpha beta" active="beta"/>
+<view layers="alpha beta gamma" active="gamma"/>
+<view layers="alpha beta gamma delta" active="delta"/>
+<view layers="alpha beta gamma delta epsilon" active="epsilon"/>
+<view layers="alpha beta gamma delta epsilon zeta" active="epsilon"/>
+<group layer="gamma">
+<path stroke="gray1" fill="gray3">
+880 304 m
+8 0 0 8 872 304 872 312 a
+0 312 l
+0 235.04 l
+8 0 0 8 8 235.04 8 227.04 a
+880 227.04 l
+h
+</path>
+</group>
+<group layer="alpha">
+<path stroke="gray1" fill="gray3">
+880 376 m
+8 0 0 8 872 376 872 384 a
+0 384 l
+0 330.925 l
+8 0 0 8 8 330.925 8 322.925 a
+880 322.925 l
+h
+</path>
+</group>
+<text transformations="translations" pos="8 376" stroke="black" type="minipage" width="864" height="28.7601" depth="17.7156" valign="top">\textbf{Theorem}\\
+Man kann nicht in $o(\log n)$ suchen.
+</text>
+<text layer="gamma" matrix="1 0 0 1 0 -72" transformations="translations" pos="8 376" stroke="black" type="minipage" width="864" height="42.0024" depth="31.0134" valign="top">\textbf{Theorem}\\
+Es gibt keine Datenstruktur die für jede geordnete Menge $M$ und jede
+Teilmenge $M&apos; \subseteq M$ mit $n \coloneqq |M&apos;|$ berechnet werden
+kann, die für jedes $x \in M$ in $o(\log n)$ Zeit testet, ob
+$x \in M&apos;$.
+</text>
+<text layer="beta" matrix="1 0 0 1 59 -5" transformations="translations" pos="432 352" stroke="black" type="label" width="265.412" height="14.8429" depth="4.5288" valign="baseline">\textbf{Sehr verkürzte Darstellung!}</text>
+<text layer="delta" matrix="1 0 0 1 -168 -176" transformations="translations" pos="184 384" stroke="black" type="minipage" width="720" height="13.078" depth="2.0202" valign="top">\textbf{Warum ist das so umständlich?}</text>
+<text matrix="1 0 0 1 -168 -200.41" transformations="translations" pos="184 384" stroke="black" type="minipage" width="720" height="15.2203" depth="4.1514" valign="top">\textbf{Sagt die einfachere Formulierung nicht das gleiche!?!}
+</text>
+<text layer="epsilon" matrix="1 0 0 1 -168 -229.465" transformations="translations" pos="184 384" stroke="black" type="minipage" width="720" height="15.469" depth="4.4178" valign="top" style="item">hier wichtig: wir wissen von $M$ nur, dass es eine geordnete Menge ist
+</text>
+<text matrix="1 0 0 1 -168 -311.219" transformations="translations" pos="184 384" stroke="black" type="minipage" width="720" height="16.5901" depth="5.5278" valign="top" style="item">wir sagen auch: \emph{vergleichsbasiertes} Suchen geht nicht in
+$o(\log n)$
+</text>
+<text matrix="1 0 0 1 -168 -258.144" transformations="translations" pos="184 384" stroke="black" type="minipage" width="720" height="28.7335" depth="17.6934" valign="top" style="item">das einzige was wir mit Elementen aus $M$ tun können: Ordnungsrelation
+überprüfen $\rightarrow$ jede Entscheidung basiert auf einem Vergleich
+</text>
+<text layer="zeta" matrix="1 0 0 1 -168 -341.337" transformations="translations" pos="184 384" stroke="black" type="minipage" width="752" height="16.5901" depth="5.5278" valign="top" style="item">für manche Mengen $M$ kann man tatsächlich in $o(\log n)$ suchen (siehe Algo I)
+</text>
+</page>
+<page title="Schneller geht es nicht">
+<layer name="alpha"/>
+<layer name="alpha_hide0"/>
+<layer name="beta"/>
+<layer name="gamma"/>
+<layer name="delta"/>
+<layer name="epsilon"/>
+<layer name="zeta"/>
+<view layers="alpha alpha_hide0" active="alpha"/>
+<view layers="alpha beta" active="beta"/>
+<view layers="alpha beta gamma" active="gamma"/>
+<view layers="alpha beta gamma delta" active="delta"/>
+<view layers="alpha beta gamma delta epsilon" active="epsilon"/>
+<view layers="alpha beta gamma delta epsilon zeta" active="zeta"/>
+<path layer="alpha_hide0" fill="yellow3">
+24 268 m
+135.586 268 l
+135.586 236 l
+262.951 236 l
+262.951 212 l
+24 212 l
+h
+</path>
+<path layer="delta" matrix="0.950963 0 0 1 -224.319 16.9713" fill="blue3">
+668 88 m
+668 60 l
+800 60 l
+800 88 l
+h
+</path>
+<path layer="gamma" matrix="1 0 0 1 -3 -1" fill="blue3">
+53.9972 135.18 m
+53.9972 107.18 l
+196.765 107.18 l
+196.765 135.18 l
+h
+</path>
+<path layer="epsilon" matrix="1.00814 0 0 1 -32.4381 -21.9199" fill="blue3">
+668 88 m
+668 60 l
+800 60 l
+800 88 l
+h
+</path>
+<path layer="beta" matrix="1 0 0 1 204 88" stroke="black" fill="white">
+432 144 m
+432 96 l
+</path>
+<path matrix="1 0 0 1 12 56" stroke="black" fill="white">
+624 176 m
+752 144 l
+</path>
+<path matrix="1 0 0 1 12 56" stroke="black" fill="white">
+624 176 m
+496 144 l
+</path>
+<path matrix="1 0 0 1 332 56" stroke="black" fill="white">
+432 144 m
+432 96 l
+</path>
+<path matrix="1 0 0 1 332 56" stroke="black" fill="white">
+432 144 m
+496 112 l
+</path>
+<path matrix="1 0 0 1 332 56" stroke="black" fill="white">
+432 144 m
+368 112 l
+</path>
+<use matrix="1 0 0 1 332 56" name="mark/fdisk(sfx)" pos="432 144" size="large" stroke="black" fill="white"/>
+<group matrix="1 0 0 1 188 24">
+<path stroke="black" fill="white">
+568 160 m
+568 144 l
+584 144 l
+584 160 l
+h
+</path>
+<text matrix="1 0 0 1 16 -8" transformations="translations" pos="560 160" stroke="black" type="label" width="11.659" height="5.3808" depth="0" halign="center" valign="center" size="footnote">\textbf{$=$}</text>
+</group>
+<group matrix="1 0 0 1 172 32">
+<path stroke="black" fill="white">
+616 160 m
+616 144 l
+632 144 l
+632 160 l
+h
+</path>
+<text matrix="1 0 0 1 64 -8" transformations="translations" pos="560 160" stroke="black" type="label" width="11.659" height="8.09067" depth="1.0089" halign="center" valign="center" size="footnote">\textbf{$&gt;$}</text>
+</group>
+<group matrix="1 0 0 1 196 32">
+<group>
+<path stroke="black" fill="white">
+528 160 m
+528 144 l
+544 144 l
+544 160 l
+h
+</path>
+<text matrix="1 0 0 1 -24 -8" transformations="translations" pos="560 160" stroke="black" type="label" width="11.659" height="8.09067" depth="1.0089" halign="center" valign="center" size="footnote">\textbf{$&lt;$}</text>
+</group>
+</group>
+<use matrix="1 0 0 1 332 56" name="mark/square(sx)" pos="432 96" size="normal" stroke="blue1"/>
+<path matrix="1 0 0 1 76 56" stroke="black" fill="white">
+432 144 m
+432 96 l
+</path>
+<path matrix="1 0 0 1 76 56" stroke="black" fill="white">
+432 144 m
+496 112 l
+</path>
+<path matrix="1 0 0 1 76 56" stroke="black" fill="white">
+432 144 m
+368 112 l
+</path>
+<path matrix="1 0 0 1 76 56" stroke="black" fill="white">
+496 112 m
+544 64 l
+</path>
+<path matrix="1 0 0 1 76 56" stroke="black" fill="white">
+496 112 m
+496 64 l
+</path>
+<path matrix="1 0 0 1 76 56" stroke="black" fill="white">
+496 112 m
+448 64 l
+</path>
+<text layer="alpha" matrix="1 0 0 1 0 3.04" transformations="translations" pos="0 288" stroke="black" type="minipage" width="880" height="13.078" depth="2.0202" valign="top">\textbf{Beweis}</text>
+<group matrix="1 0 0 1 0 72">
+<path stroke="gray1" fill="gray3">
+880 304 m
+8 0 0 8 872 304 872 312 a
+0 312 l
+0 235.04 l
+8 0 0 8 8 235.04 8 227.04 a
+880 227.04 l
+h
+</path>
+</group>
+<text transformations="translations" pos="8 376" stroke="black" type="minipage" width="864" height="42.0024" depth="31.0134" valign="top">\textbf{Theorem}\\
+Es gibt keine Datenstruktur die für jede geordnete Menge $M$ und jede
+Teilmenge $M&apos; \subseteq M$ mit $n \coloneqq |M&apos;|$ berechnet werden
+kann, die für jedes $x \in M$ in $o(\log n)$ Zeit testet, ob
+$x \in M&apos;$.
+</text>
+<text matrix="1 0 0 1 0 -21.3702" transformations="translations" pos="0 288" stroke="black" type="minipage" width="880" height="16.115" depth="5.0394" valign="top" style="item">Ausführung der Suche hängt nur von Vergleichen zwischen $x$ und
+Elementen in $M&apos;$ ab
+</text>
+<text layer="beta" matrix="1 0 0 1 0 -50.9176" transformations="translations" pos="0 288" stroke="black" type="minipage" width="880" height="15.2758" depth="4.218" valign="top" style="item">Menge aller Ausführungen: Entscheidungsbaum
+</text>
+<use matrix="1 0 0 1 28 -24" name="mark/fdisk(sfx)" pos="544 192" size="large" stroke="black"/>
+<group matrix="1 0 0 1 -4 -8">
+<path stroke="black" fill="white">
+568 160 m
+568 144 l
+584 144 l
+584 160 l
+h
+</path>
+<text matrix="1 0 0 1 16 -8" transformations="translations" pos="560 160" stroke="black" type="label" width="11.659" height="5.3808" depth="0" halign="center" valign="center" size="footnote">\textbf{$=$}</text>
+</group>
+<group matrix="1 0 0 1 -28 -8">
+<path stroke="black" fill="white">
+616 160 m
+616 144 l
+632 144 l
+632 160 l
+h
+</path>
+<text matrix="1 0 0 1 64 -8" transformations="translations" pos="560 160" stroke="black" type="label" width="11.659" height="8.09067" depth="1.0089" halign="center" valign="center" size="footnote">\textbf{$&gt;$}</text>
+</group>
+<group matrix="1 0 0 1 12 -8">
+<group>
+<path stroke="black" fill="white">
+528 160 m
+528 144 l
+544 144 l
+544 160 l
+h
+</path>
+<text matrix="1 0 0 1 -24 -8" transformations="translations" pos="560 160" stroke="black" type="label" width="11.659" height="8.09067" depth="1.0089" halign="center" valign="center" size="footnote">\textbf{$&lt;$}</text>
+</group>
+</group>
+<path matrix="1 0 0 1 204 56" stroke="black" fill="white">
+496 112 m
+544 64 l
+</path>
+<path matrix="1 0 0 1 204 56" stroke="black" fill="white">
+496 112 m
+496 64 l
+</path>
+<path matrix="1 0 0 1 204 56" stroke="black" fill="white">
+496 112 m
+448 64 l
+</path>
+<use matrix="1 0 0 1 156 -24" name="mark/fdisk(sfx)" pos="544 192" size="large" stroke="black"/>
+<group matrix="1 0 0 1 124 -8">
+<path stroke="black" fill="white">
+568 160 m
+568 144 l
+584 144 l
+584 160 l
+h
+</path>
+<text matrix="1 0 0 1 16 -8" transformations="translations" pos="560 160" stroke="black" type="label" width="11.659" height="5.3808" depth="0" halign="center" valign="center" size="footnote">\textbf{$=$}</text>
+</group>
+<group matrix="1 0 0 1 100 -8">
+<path stroke="black" fill="white">
+616 160 m
+616 144 l
+632 144 l
+632 160 l
+h
+</path>
+<text matrix="1 0 0 1 64 -8" transformations="translations" pos="560 160" stroke="black" type="label" width="11.659" height="8.09067" depth="1.0089" halign="center" valign="center" size="footnote">\textbf{$&gt;$}</text>
+</group>
+<group matrix="1 0 0 1 140 -8">
+<group>
+<path stroke="black" fill="white">
+528 160 m
+528 144 l
+544 144 l
+544 160 l
+h
+</path>
+<text matrix="1 0 0 1 -24 -8" transformations="translations" pos="560 160" stroke="black" type="label" width="11.659" height="8.09067" depth="1.0089" halign="center" valign="center" size="footnote">\textbf{$&lt;$}</text>
+</group>
+</group>
+<path matrix="1 0 0 1 332 56" stroke="black" fill="white">
+496 112 m
+544 64 l
+</path>
+<path matrix="1 0 0 1 332 56" stroke="black" fill="white">
+496 112 m
+496 64 l
+</path>
+<path matrix="1 0 0 1 332 56" stroke="black" fill="white">
+496 112 m
+448 64 l
+</path>
+<use matrix="1 0 0 1 284 -24" name="mark/fdisk(sfx)" pos="544 192" size="large" stroke="black"/>
+<group matrix="1 0 0 1 252 -8">
+<path stroke="black" fill="white">
+568 160 m
+568 144 l
+584 144 l
+584 160 l
+h
+</path>
+<text matrix="1 0 0 1 16 -8" transformations="translations" pos="560 160" stroke="black" type="label" width="11.659" height="5.3808" depth="0" halign="center" valign="center" size="footnote">\textbf{$=$}</text>
+</group>
+<group matrix="1 0 0 1 228 -8">
+<path stroke="black" fill="white">
+616 160 m
+616 144 l
+632 144 l
+632 160 l
+h
+</path>
+<text matrix="1 0 0 1 64 -8" transformations="translations" pos="560 160" stroke="black" type="label" width="11.659" height="8.09067" depth="1.0089" halign="center" valign="center" size="footnote">\textbf{$&gt;$}</text>
+</group>
+<group matrix="1 0 0 1 268 -8">
+<group>
+<path stroke="black" fill="white">
+528 160 m
+528 144 l
+544 144 l
+544 160 l
+h
+</path>
+<text matrix="1 0 0 1 -24 -8" transformations="translations" pos="560 160" stroke="black" type="label" width="11.659" height="8.09067" depth="1.0089" halign="center" valign="center" size="footnote">\textbf{$&lt;$}</text>
+</group>
+</group>
+<path matrix="1 0 0 1 -52 56" stroke="black" fill="white">
+496 112 m
+544 64 l
+</path>
+<path matrix="1 0 0 1 -52 56" stroke="black" fill="white">
+496 112 m
+496 64 l
+</path>
+<path matrix="1 0 0 1 -52 56" stroke="black" fill="white">
+496 112 m
+448 64 l
+</path>
+<use matrix="1 0 0 1 -100 -24" name="mark/fdisk(sfx)" pos="544 192" size="large" stroke="black"/>
+<group matrix="1 0 0 1 -132 -8">
+<path stroke="black" fill="white">
+568 160 m
+568 144 l
+584 144 l
+584 160 l
+h
+</path>
+<text matrix="1 0 0 1 16 -8" transformations="translations" pos="560 160" stroke="black" type="label" width="11.659" height="5.3808" depth="0" halign="center" valign="center" size="footnote">\textbf{$=$}</text>
+</group>
+<group matrix="1 0 0 1 -156 -8">
+<path stroke="black" fill="white">
+616 160 m
+616 144 l
+632 144 l
+632 160 l
+h
+</path>
+<text matrix="1 0 0 1 64 -8" transformations="translations" pos="560 160" stroke="black" type="label" width="11.659" height="8.09067" depth="1.0089" halign="center" valign="center" size="footnote">\textbf{$&gt;$}</text>
+</group>
+<group matrix="1 0 0 1 -116 -8">
+<group>
+<path stroke="black" fill="white">
+528 160 m
+528 144 l
+544 144 l
+544 160 l
+h
+</path>
+<text matrix="1 0 0 1 -24 -8" transformations="translations" pos="560 160" stroke="black" type="label" width="11.659" height="8.09067" depth="1.0089" halign="center" valign="center" size="footnote">\textbf{$&lt;$}</text>
+</group>
+</group>
+<use matrix="1 0 0 1 76 56" name="mark/fdisk(sfx)" pos="432 144" size="large" stroke="black" fill="white"/>
+<group matrix="1 0 0 1 -68 24">
+<path stroke="black" fill="white">
+568 160 m
+568 144 l
+584 144 l
+584 160 l
+h
+</path>
+<text matrix="1 0 0 1 16 -8" transformations="translations" pos="560 160" stroke="black" type="label" width="11.659" height="5.3808" depth="0" halign="center" valign="center" size="footnote">\textbf{$=$}</text>
+</group>
+<group matrix="1 0 0 1 -84 32">
+<path stroke="black" fill="white">
+616 160 m
+616 144 l
+632 144 l
+632 160 l
+h
+</path>
+<text matrix="1 0 0 1 64 -8" transformations="translations" pos="560 160" stroke="black" type="label" width="11.659" height="8.09067" depth="1.0089" halign="center" valign="center" size="footnote">\textbf{$&gt;$}</text>
+</group>
+<group matrix="1 0 0 1 -60 32">
+<group>
+<path stroke="black" fill="white">
+528 160 m
+528 144 l
+544 144 l
+544 160 l
+h
+</path>
+<text matrix="1 0 0 1 -24 -8" transformations="translations" pos="560 160" stroke="black" type="label" width="11.659" height="8.09067" depth="1.0089" halign="center" valign="center" size="footnote">\textbf{$&lt;$}</text>
+</group>
+</group>
+<use matrix="1 0 0 1 76 56" name="mark/disk(sx)" pos="320 64" size="normal" stroke="red1"/>
+<use matrix="1 0 0 1 76 56" name="mark/square(sx)" pos="368 64" size="normal" stroke="blue1"/>
+<use matrix="1 0 0 1 76 56" name="mark/disk(sx)" pos="416 64" size="normal" stroke="red1"/>
+<use matrix="1 0 0 1 76 56" name="mark/square(sx)" pos="432 96" size="normal" stroke="blue1"/>
+<use matrix="1 0 0 1 76 56" name="mark/disk(sx)" pos="448 64" size="normal" stroke="red1"/>
+<use matrix="1 0 0 1 76 56" name="mark/square(sx)" pos="496 64" size="normal" stroke="blue1"/>
+<use matrix="1 0 0 1 76 56" name="mark/disk(sx)" pos="544 64" size="normal" stroke="red1"/>
+<use matrix="1 0 0 1 76 56" name="mark/disk(sx)" pos="576 64" size="normal" stroke="red1"/>
+<use matrix="1 0 0 1 76 56" name="mark/square(sx)" pos="624 64" size="normal" stroke="blue1"/>
+<use matrix="1 0 0 1 76 56" name="mark/disk(sx)" pos="672 64" size="normal" stroke="red1"/>
+<use matrix="1 0 0 1 76 56" name="mark/disk(sx)" pos="704 64" size="normal" stroke="red1"/>
+<use matrix="1 0 0 1 76 56" name="mark/square(sx)" pos="752 64" size="normal" stroke="blue1"/>
+<use matrix="1 0 0 1 76 56" name="mark/disk(sx)" pos="800 64" size="normal" stroke="red1"/>
+<use matrix="1 0 0 1 204 88" name="mark/fdisk(sfx)" pos="432 144" size="large" stroke="black" fill="white"/>
+<group matrix="1 0 0 1 60 56">
+<path stroke="black" fill="white">
+568 160 m
+568 144 l
+584 144 l
+584 160 l
+h
+</path>
+<text matrix="1 0 0 1 16 -8" transformations="translations" pos="560 160" stroke="black" type="label" width="11.659" height="5.3808" depth="0" halign="center" valign="center" size="footnote">\textbf{$=$}</text>
+</group>
+<use matrix="1 0 0 1 204 88" name="mark/square(sx)" pos="432 96" size="normal" stroke="blue1"/>
+<group matrix="1 0 0 1 76 64">
+<path stroke="black" fill="white">
+616 160 m
+616 144 l
+632 144 l
+632 160 l
+h
+</path>
+<text matrix="1 0 0 1 64 -8" transformations="translations" pos="560 160" stroke="black" type="label" width="11.659" height="8.09067" depth="1.0089" halign="center" valign="center" size="footnote">\textbf{$&gt;$}</text>
+</group>
+<group matrix="1 0 0 1 36 64">
+<group>
+<path stroke="black" fill="white">
+528 160 m
+528 144 l
+544 144 l
+544 160 l
+h
+</path>
+<text matrix="1 0 0 1 -24 -8" transformations="translations" pos="560 160" stroke="black" type="label" width="11.659" height="8.09067" depth="1.0089" halign="center" valign="center" size="footnote">\textbf{$&lt;$}</text>
+</group>
+</group>
+<text layer="gamma" matrix="1 0 0 1 0 -133.18" transformations="translations" pos="0 288" stroke="black" type="minipage" width="384" height="26.4002" depth="15.3402" valign="top" style="item">bei &quot;`$=$&quot;&apos; wird terminiert, da $x$ gefunden $\rightarrow$
+blaues Blatt
+</text>
+<text layer="beta" matrix="1 0 0 1 0 -80.1052" transformations="translations" pos="0 288" stroke="black" type="minipage" width="432" height="28.5403" depth="17.4936" valign="top" style="item">eine Ausführung: Pfad von Wurzel zu Blatt $\rightarrow$
+$\text{Pfadlänge} = \text{Anzahl Vergleiche}$</text>
+<text layer="epsilon" matrix="1 0 0 1 0 -208.889" transformations="translations" pos="0 288" stroke="black" type="minipage" width="880" height="33.5509" depth="22.5108" valign="top" style="item">höchstens $k$ Vergleiche $\Rightarrow$ höchstens
+$\sum\limits_{i = 0}^{k-1} 2^i = 2^k - 1$ verschiedene blaue Blätter
+</text>
+<text layer="zeta" matrix="1 0 0 1 0 -266.498" transformations="translations" pos="0 288" stroke="black" type="minipage" width="880" height="16.5501" depth="5.4834" valign="top" style="item">für $k &lt; \log_2 n$ kann nicht für jedes $x \in M&apos;$ das richtige
+Ergebnis herauskommen</text>
+<text layer="delta" matrix="1 0 0 1 0 -186.255" transformations="translations" pos="0 288" stroke="black" type="minipage" width="880" height="15.9818" depth="4.9284" valign="top" style="item">jedes $x \in M&apos;$ findet man an einem andern blauen Blatt
+</text>
+<text layer="alpha_hide0" matrix="1 0 0 1 -133 27" transformations="translations" pos="160 192" stroke="black" type="label" width="228.43" height="12.146" depth="3.66" valign="baseline" size="small">Sequenz von Speicherzugriffen</text>
+<use layer="gamma" matrix="1 0 0 1 -191 57.1801" name="mark/square(sx)" pos="368 64" size="normal" stroke="blue1"/>
 </page>
 </ipe>
